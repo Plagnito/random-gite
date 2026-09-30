@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gîte — l'équilibrage d'un petit cargo</title>
-<meta name="description" content="Chargement d'un petit cargo au crépuscule : contre-balancer chaque colis, anticiper la houle, accoster sans gîte.">
+<meta name="description" content="Chargement d'un petit cargo au crépuscule : équilibrer chaque caisse, lire le point de repos de la coque, et transférer du lest entre les ballasts d'aile.">
 <meta name="theme-color" content="#123a4a">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Gîte">
-<meta property="og:description" content="Chargement d'un petit cargo au crépuscule : contre-balancer chaque colis, anticiper la houle, accoster sans gîte.">
+<meta property="og:description" content="Chargement d'un petit cargo au crépuscule : équilibrer chaque caisse, lire le point de repos de la coque, et transférer du lest entre les ballasts d'aile.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="./">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
@@ -48,7 +48,7 @@
             <stop offset=".5" stop-color="#5c3a22"/>
             <stop offset="1" stop-color="#412714"/>
           </linearGradient>
-          <clipPath id="interieur"><path d="M112 266 L348 266 L328 472 L132 472 Z"/></clipPath>
+          <clipPath id="interieur"><path d="M112 264 L348 264 L330 478 L130 478 Z"/></clipPath>
         </defs>
 
         <!-- Ciel fixe : c'est lui le repère qui dit si la coque penche. -->
@@ -79,11 +79,12 @@
           <path class="coque-coque" d="M106 262 L354 262 C374 262 388 284 394 318 C410 394 386 464 338 480 L122 480 C74 464 50 394 66 318 C72 284 86 262 106 262 Z"/>
           <g clip-path="url(#interieur)" class="structure">
             <rect class="platelage" x="106" y="258" width="248" height="11"/>
-            <path class="membrure" d="M150 266 V474 M230 266 V474 M310 266 V474"/>
-            <rect class="ceinture" x="106" y="404" width="248" height="9"/>
+            <path class="membrure" d="M150 266 V476 M230 266 V476 M310 266 V476"/>
+            <rect class="ceinture" x="106" y="396" width="248" height="9"/>
           </g>
           <path class="quille" d="M118 480 H342 L330 496 H130 Z"/>
           <g clip-path="url(#interieur)" id="cales"></g>
+          <g id="ballasts"></g>
         </g>
 
         <!-- L'horizontal, qu'aucun effet ne doit bouger. -->
@@ -100,9 +101,11 @@
           <div class="bande" id="bandeGite">
             <i class="seuil seuil-alerte" style="left:33.3%"></i>
             <i class="seuil seuil-peril" style="left:66.6%"></i>
+            <i class="aiguille prevue" id="aiguillePrevue"></i>
             <i class="aiguille" id="aiguille"></i>
           </div>
-          <small id="liseuseGiteMot">de tribord</small>
+          <small id="liseuseGiteMot">coque droite</small>
+          <small class="repos">point de repos <b id="reposGite">0,0°</b></small>
         </div>
         <div class="mesures">
           <div><span class="kicker">déplacement</span><b id="mesureTonnage">0 t</b></div>
@@ -120,6 +123,19 @@
       <div class="phase" id="phaseChargement">
         <h2>Chargement<span class="kicker">le temps est arrêté — arrangez la coque</span></h2>
         <ol class="cale" id="caleColis"></ol>
+        <div class="bilan">
+          <div class="bras">
+            <span class="kicker">moment à bâbord</span>
+            <i class="jauge"><b id="barreBabord"></b></i>
+            <span class="chiffre" id="valeurBabord">0</span>
+          </div>
+          <div class="bras">
+            <span class="kicker">moment à tribord</span>
+            <i class="jauge"><b id="barreTribord"></b></i>
+            <span class="chiffre" id="valeurTribord">0</span>
+          </div>
+          <p class="bilan-note" id="bilanNote">La coque est vide : deux moments égaux s&rsquo;annulent exactement.</p>
+        </div>
         <div class="creneau">
           <div class="cale-libre" id="caleLibre">
             <span class="kicker">cale sélectionnée</span>
@@ -137,9 +153,13 @@
       <div class="phase" id="phaseTraversee" hidden>
         <h2>Traversée<span class="kicker" id="sousTitreTraversee">La houle arrive de bâbord — chargez tribord</span></h2>
         <div class="houle">
-          <div class="houle-jauge">
-            <i id="houleBarre"></i>
-            <span class="kicker">prochaine houle</span>
+          <div class="houle-boite">
+            <div class="houle-jauge">
+              <span class="kicker">prochaine houle</span>
+              <b id="houleReste">— s</b>
+              <i id="houleBarre"></i>
+            </div>
+            <ol class="piste" id="piste" aria-label="toutes les houles du passage"></ol>
           </div>
           <div class="houle-sens">
             <b id="houleFleche">◀</b>
@@ -150,7 +170,12 @@
           <i id="avanceeBarre"></i>
           <span class="kicker" id="avanceeTexte">0 s / 60 s</span>
         </div>
-        <p class="note" id="notePhase">Chargez du côté d'où vient la vague.</p>
+        <div class="pompes">
+          <span class="kicker">lest en réserve</span>
+          <span class="pastilles" id="pompePastilles"></span>
+          <small id="pompeAide">Chaque pompage passe 6 t d’eau d’un bord à l’autre.</small>
+        </div>
+        <p class="note" id="notePhase">Rien à signaler : la coque se repose droite.</p>
       </div>
 
       <!-- Accostage -->
@@ -173,8 +198,8 @@
   <footer class="pied">
     <p><b>Contre-balancer</b> : un colis à tribord fait gîter à tribord. Deux colis égaux de chaque côté ne font rien.</p>
     <p><b>Le pont se paie</b> : plus la charge est haute, moins la coque est stable.</p>
-    <p><b>Les vifs mentent</b> : un liquide hors du fond ajoute un moment qu&rsquo;on n&rsquo;avait pas prévu.</p>
-    <p class="commandes"><b>Commandes</b> — cliquez un colis puis une cale · <kbd>1</kbd>…<kbd>6</kbd> choisir une cale · <kbd>E</kbd> prendre / poser · <kbd>Échap</kbd> reposer · <kbd>M</kbd> son</p>
+    <p><b>Les vifs trahissent</b> : un liquide hors du fond travaille la coque, et la mer continue après l’appareillage.</p>
+    <p class="commandes"><b>Commandes</b> — au quai : un clic sur un colis puis sur une cale · <kbd>1</kbd>…<kbd>6</kbd> choisir une cale · <kbd>E</kbd> prendre / poser · <kbd>Échap</kbd> reposer &nbsp;·&nbsp; en mer : un clic sur un bord pour y passer le lest · <kbd>←</kbd> <kbd>→</kbd> · <kbd>M</kbd> son</p>
   </footer>
 </main>
 
@@ -183,7 +208,7 @@
   <div class="carte">
     <p class="kicker">cale sèche du chenal</p>
     <h2>Gîte</h2>
-    <p class="accroche">Des caisses, six cales, et une houle qui tombe à heure fixe. Vous n&rsquo;avez aucun autre levier que <em>où</em> vous posez la masse.</p>
+    <p class="accroche">Des caisses, six cales, et une mer qui travaille pour vous. Vous n&rsquo;avez qu&rsquo;un seul levier, et il ne sert qu&rsquo;en mer : <em>transférer du lest</em>.</p>
     <div class="passages" id="passages"></div>
     <div class="boutons">
       <button type="button" class="principal" id="boutonCommencer">Appareiller</button>
@@ -240,11 +265,12 @@
     <p class="kicker">mode d'emploi</p>
     <h2>Trois choses, et le reste en découle</h2>
     <div class="aide">
-      <p><b>Le moment.</b> Un colis à tribord fait gîter à tribord — proportionnellement à sa masse. Deux colis de même poids, un par côté, s'annulent exactement.</p>
-      <p><b>La fermeture.</b> La charge haute monte le centre de gravité : la coque perd sa résistance et tangue. Un pont chargé rend la traversée vivante, parfois trop.</p>
-      <p><b>Les vifs.</b> Un liquide mal arrimé (<code>vifs</code> hors du fond) agit comme une surface libre : il ajoute un moment qui n'était pas au manifeste.</p>
-      <p><b>Contre la houle.</b> Une vague venant de bâbord jette la coque à tribord. La parade est de la masse <em>à bâbord</em> : on charge du côté d'où vient la vague, avant qu'elle ne tombe.</p>
-      <p><b>Accoster.</b> La traversée se gagne ; l'accostage se mène. Dix secondes sans houle pour ramener la gîte sous 5°.</p>
+      <p><b>Le moment.</b> Un colis à tribord fait gîter à tribord — proportionnellement à sa masse. Deux colis de même poids, un par côté, s'annulent exactement. Les deux barres du bilan vous disent, en tonnes-mètres, de combien la coque penche de chaque bord.</p>
+      <p><b>La fermeture.</b> La charge haute monte le centre de gravité : la coque perd de sa résistance et tangue. Un pont chargé rend la traversée vivante, parfois trop.</p>
+      <p><b>Les vifs.</b> Un liquide mal arrimé (<code>vifs</code> hors du fond) agit comme une surface libre : il ajoute un moment que le manifeste ne mentionne pas. Et il <em>continue en mer</em> — chaque vague qui incline la coque en pousse un peu plus bas. C'est la seule chose qui se dégrade toute seule, donc la seule que le lest puisse rattraper.</p>
+      <p><b>Ce qu'on ne peut pas faire.</b> Précharger « du côté de la vague » pour la contrer ne sert à rien : une coque qu'on incline porte plus loin encore. On ne corrige pas une vague, on corrige un point de repos.</p>
+      <p><b>Le point de repos.</b> Après le ballant, la coque se couche quelque part : c'est là toute la vérité sur son équilibre. L'aiguille en pointillés le montre. Si elle dépasse 5°, un pompage la ramène au droit — pour quelques secondes.</p>
+      <p><b>Accoster.</b> La traversée se gagne au chargement ; l'accostage se mène. Dix secondes sans houle pour ramener la gîte sous 5°.</p>
     </div>
     <div class="boutons">
       <button type="button" class="principal" id="boutonFermerAide">Fermer</button>

@@ -119,17 +119,32 @@ button:focus-visible, .cale-cell:focus-visible { outline: 2px solid var(--laiton
 .colis-poids { font: 700 8px ui-monospace, monospace; text-anchor: middle; fill: rgba(29,19,10,.72) }
 .colis.tenant { stroke: #fff; stroke-width: 2.6 }
 
+/* Les ballasts d'aile : le seul levier du joueur en mer. */
+.ballast-coque { fill: rgba(12, 32, 40, .55); stroke: rgba(230,215,186,.34); stroke-width: 1.4; rx: 3 }
+.ballast-eau { fill: #4f95a6; opacity: .85 }
+.ballast-txt { font: 800 10px ui-monospace, monospace; text-anchor: middle; fill: #e9f2f2; pointer-events: none }
+g[data-pompe] { cursor: pointer }
+g[data-pompe]:hover .ballast-coque { stroke: var(--laiton); stroke-width: 2.2 }
+
 .liseuse { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 2px 0 }
 .gite { min-width: 0 }
 .gite b { display: block; font: 700 clamp(1.7rem, 3.4vw, 2.4rem) ui-monospace, monospace; color: var(--laiton); letter-spacing: -.03em; margin: 5px 0 8px }
 .gite small { color: #9db6ba; font: 700 10px ui-sans-serif, sans-serif; letter-spacing: .1em; text-transform: uppercase }
+.gite .repos { display: block; margin-top: 6px; text-transform: none; letter-spacing: .02em; font-weight: 500 }
+.gite .repos b { display: inline; font-size: 12px; color: #cfe0e0; margin-left: 5px }
+.gite .repos b.alerte { color: var(--laiton) }
 .gite.alerte b { color: var(--laiton) }
 .gite.peril b { color: var(--rouille) }
 
 .bande { position: relative; height: 12px; border: 1px solid rgba(243,236,224,.3); border-radius: 2px; background: linear-gradient(90deg, rgba(180,85,58,.32) 0 33.3%, rgba(217,165,60,.22) 33.3% 66.6%, rgba(180,85,58,.32) 66.6% 100%); margin-bottom: 7px }
 .seuil { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(243,236,224,.45) }
 .aiguille { position: absolute; top: -4px; width: 3px; height: 20px; background: #fff; left: 50%; margin-left: -1.5px; transition: left .07s linear }
+/* En mer, l'aiguille en pointillés n'est plus une PRÉVISION : c'est le point de
+   repos, où la coque se couche une fois le ballant amorti. */
+.aiguille.prevue { width: 2px; height: 26px; top: -7px; background: repeating-linear-gradient(180deg, #fff 0 4px, transparent 4px 8px); opacity: .75 }
+.aiguille.prevue.repos { background: repeating-linear-gradient(180deg, var(--laiton) 0 4px, transparent 4px 8px); opacity: .95 }
 .gite.peril .aiguille { background: var(--rouille) }
+.gite.peril .aiguille.prevue { background: repeating-linear-gradient(180deg, #b4553a 0 4px, transparent 4px 8px) }
 
 .mesures { display: flex; gap: 16px; text-align: right }
 .mesures span { color: #9db6ba }
@@ -169,6 +184,18 @@ button:focus-visible, .cale-cell:focus-visible { outline: 2px solid var(--laiton
 .cale .vide { color: var(--muet); font-style: italic; background: none; border: 1px dashed var(--trait); justify-items: center; grid-template-columns: 1fr; text-align: center }
 
 .creneau { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--trait) }
+
+/* Bilan du chargement : une barre par band, dans la même unité que la coque. */
+.bilan { display: grid; gap: 7px; margin: 16px 0 4px }
+.bras { display: grid; grid-template-columns: 108px 1fr 42px; gap: 9px; align-items: center }
+.bras .kicker { letter-spacing: .08em }
+.jauge { height: 11px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; overflow: hidden; display: block }
+.jauge b { display: block; height: 100%; width: 0; transition: width .12s linear }
+#barreBabord { background: linear-gradient(90deg, rgba(79,149,166,.5), #4f95a6) }
+#barreTribord { background: linear-gradient(90deg, #b4553a, rgba(180,85,58,.5)) }
+.bras .chiffre { font: 700 12px ui-monospace, monospace; text-align: right }
+.bilan-note { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: #3d5760 }
+
 .cale-libre { background: #fbf6ec; border: 1px solid var(--trait); padding: 11px 12px; border-radius: 2px }
 .cale-libre b { display: block; margin: 5px 0 4px; font-size: 1.05rem; letter-spacing: -.02em }
 .cale-libre small { color: var(--muet); font-size: 12px; line-height: 1.5; display: block }
@@ -176,14 +203,36 @@ button:focus-visible, .cale-cell:focus-visible { outline: 2px solid var(--laiton
 .cale-libre.refus small { color: var(--rouille) }
 .boutons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
 
-.houle { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: stretch; margin: 20px 0 16px }
-.houle-jauge { position: relative; height: 44px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; overflow: hidden }
+.houle { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: stretch; margin: 20px 0 12px }
+.houle-boite { display: grid; gap: 6px; align-content: start }
+.houle-jauge { position: relative; height: 46px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; overflow: hidden }
 .houle-jauge .kicker { position: absolute; left: 9px; top: 7px; color: var(--muet) }
-.houle-jauge i { position: absolute; left: 0; top: 24px; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(180,85,58,.28), rgba(180,85,58,.55)) }
+.houle-jauge b { position: absolute; right: 10px; top: 2px; font: 700 18px ui-monospace, monospace; color: var(--rouille); letter-spacing: -.02em }
+/* Le remplissage doit se voir : c'est le seul compte à rebours du jeu. */
+.houle-jauge i { position: absolute; left: 0; bottom: 0; height: 16px; width: 0; background: linear-gradient(90deg, #cd7154, #a8492f) }
 .houle-sens { display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: center; border: 1px solid var(--trait); background: var(--panneau-2); padding: 9px 10px; border-radius: 2px }
 .houle-sens b { font-size: 1.35rem; line-height: 1; color: var(--rouille); text-align: center }
 .houle-sens span { font: 800 10.5px/1.3 ui-sans-serif, sans-serif; letter-spacing: .05em; text-transform: uppercase }
 .houle.imminent .houle-jauge { border-color: var(--rouille); background: #fbeee8 }
+
+/* La piste : toutes les houles du passage sur une seule ligne. C'est la seule
+   vue qui permette de lire une SEQUENCE — et donc d'anticiper au lieu de subir. */
+.piste { position: relative; list-style: none; margin: 12px 0 0; padding: 16px 0 0; height: 52px; border-top: 1px solid var(--trait) }
+.piste li { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font: 700 9.5px ui-monospace, monospace; letter-spacing: .04em; color: var(--muet); white-space: nowrap }
+.piste li b { display: block; font-size: 13px; line-height: 1; color: var(--rouille) }
+.piste li.passee { color: var(--trait); opacity: .75 }
+.piste li.passee b { color: var(--trait) }
+.piste li.rafale b { color: #8e2f1c }
+.piste li.face b { color: var(--muet) }
+.piste li i { display: block; width: 1px; height: 8px; background: currentColor; margin: 3px auto 0 }
+
+/* Les pompes : la seule chose qui fait du contre-balancement un arbitrage. */
+.pompes { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--trait); background: #fbf6ec; border-radius: 2px }
+.pompes .kicker { color: var(--muet) }
+.pastilles { display: flex; gap: 5px }
+.pastilles i { width: 11px; height: 11px; border-radius: 50%; background: var(--laiton); border: 1px solid #8e6a1d }
+.pastilles i.spent { background: transparent; border-color: var(--trait) }
+.pompes small { grid-column: 1 / -1; color: var(--muet); font-size: 11.5px }
 
 .avancee { position: relative; height: 26px; border: 1px solid var(--trait); background: var(--panneau-2); border-radius: 2px; overflow: hidden }
 .avancee i { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(75,143,122,.28) }
