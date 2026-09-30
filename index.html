@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gîte — l'équilibrage d'un petit cargo</title>
+<meta name="description" content="Chargement d'un petit cargo au crépuscule : contre-balancer chaque colis, anticiper la houle, accoster sans gîte.">
+<meta name="theme-color" content="#123a4a">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Gîte">
+<meta property="og:description" content="Chargement d'un petit cargo au crépuscule : contre-balancer chaque colis, anticiper la houle, accoster sans gîte.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="./">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="port">
+
+  <header class="bandeau">
+    <div class="marque">
+      <p class="kicker">CALE SÈCHE DU CHENAL / <span id="marquePassage">Le Chenal</span></p>
+      <h1>Gîte <i>l&rsquo;équilibrage d&rsquo;un petit cargo</i></h1>
+    </div>
+    <div class="signatures">
+      <span class="pavillon" id="pavillon" hidden></span>
+      <button type="button" class="discret" id="boutonSon" aria-pressed="true" title="Couper le son">♪ son</button>
+      <button type="button" class="discret" id="boutonSucces">succès <b id="compteSucces">0/12</b></button>
+      <button type="button" class="discret" id="boutonRegistre" hidden>registre</button>
+    </div>
+  </header>
+
+  <section class="plan-de-charge">
+
+    <!-- ── La coque. Elle ne quitte jamais l'écran : c'est la seule chose qui bouge. -->
+    <figure class="coque">
+      <svg viewBox="0 130 460 380" role="img" aria-labelledby="titreCoque descCoque" preserveAspectRatio="xMidYMid meet">
+        <title id="titreCoque">Coupe de la coque vue de l&rsquo;avant</title>
+        <desc id="descCoque">Six cales : bâbord et tribord, sur le fond, le combiné et le pont. La coque s&rsquo;incline selon la répartition de la charge.</desc>
+
+        <defs>
+          <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b7f92"/>
+            <stop offset="1" stop-color="#0f3446"/>
+          </linearGradient>
+          <linearGradient id="flanc" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a5133"/>
+            <stop offset=".5" stop-color="#5c3a22"/>
+            <stop offset="1" stop-color="#412714"/>
+          </linearGradient>
+          <clipPath id="interieur"><path d="M112 266 L348 266 L328 472 L132 472 Z"/></clipPath>
+        </defs>
+
+        <!-- Ciel fixe : c'est lui le repère qui dit si la coque penche. -->
+        <rect class="ciel" x="0" y="130" width="460" height="242"/>
+        <g class="bands">
+          <text x="14" y="344">bâbord</text>
+          <text x="446" y="344" text-anchor="end">tribord</text>
+        </g>
+
+        <!-- Bouées qui défilent : la traversée avance, et on le voit. -->
+        <g class="bouees" id="bouees"></g>
+
+        <!-- Mer : elle reste dans le monde, la coque tourne dedans. -->
+        <path class="lame" d="M0 372 H460 V510 H0 Z"/>
+        <path class="ecume" id="ecume" d="M0 372 Q40 362 80 372 T160 372 T240 372 T320 372 T400 372 T460 372"/>
+
+        <!-- Le groupe qui porte la gîte. -->
+        <g id="coque" transform="rotate(0 230 470)">
+          <g class="mature">
+            <path d="M230 266 L230 186"/>
+            <path d="M192 220 H268"/>
+            <path d="M230 186 l16 8 -16 8"/>
+            <circle class="fanion" cx="230" cy="176" r="6"/>
+            <path class="plomb" d="M230 258 V466"/>
+          </g>
+
+          <!-- Coque : bord extérieur, membrures, platelage, quille. -->
+          <path class="coque-coque" d="M106 262 L354 262 C374 262 388 284 394 318 C410 394 386 464 338 480 L122 480 C74 464 50 394 66 318 C72 284 86 262 106 262 Z"/>
+          <g clip-path="url(#interieur)" class="structure">
+            <rect class="platelage" x="106" y="258" width="248" height="11"/>
+            <path class="membrure" d="M150 266 V474 M230 266 V474 M310 266 V474"/>
+            <rect class="ceinture" x="106" y="404" width="248" height="9"/>
+          </g>
+          <path class="quille" d="M118 480 H342 L330 496 H130 Z"/>
+          <g clip-path="url(#interieur)" id="cales"></g>
+        </g>
+
+        <!-- L'horizontal, qu'aucun effet ne doit bouger. -->
+        <g class="niveau">
+          <path d="M16 470 H58 M402 470 H444"/>
+          <text x="16" y="486">niveau</text>
+        </g>
+      </svg>
+
+      <figcaption class="liseuse">
+        <div class="gite">
+          <span class="kicker">gîte</span>
+          <b id="liseuseGite">0,0°</b>
+          <div class="bande" id="bandeGite">
+            <i class="seuil seuil-alerte" style="left:33.3%"></i>
+            <i class="seuil seuil-peril" style="left:66.6%"></i>
+            <i class="aiguille" id="aiguille"></i>
+          </div>
+          <small id="liseuseGiteMot">de tribord</small>
+        </div>
+        <div class="mesures">
+          <div><span class="kicker">déplacement</span><b id="mesureTonnage">0 t</b></div>
+          <div><span class="kicker">fermeté</span><b id="mesureFermete">—</b></div>
+          <div><span class="kicker">manifeste</span><b id="mesureColis">0 / 0</b></div>
+        </div>
+        <p class="vifs" id="vifsNote" hidden></p>
+      </figcaption>
+    </figure>
+
+    <!-- ── Le panneau : ce qu'on y fait change selon la phase. -->
+    <section class="tableau" id="tableau">
+
+      <!-- Chargement -->
+      <div class="phase" id="phaseChargement">
+        <h2>Chargement<span class="kicker">le temps est arrêté — arrangez la coque</span></h2>
+        <ol class="cale" id="caleColis"></ol>
+        <div class="creneau">
+          <div class="cale-libre" id="caleLibre">
+            <span class="kicker">cale sélectionnée</span>
+            <b id="caleLibreNom">aucune</b>
+            <small id="caleLibreAide">Cliquez un colis du quai, puis une cale. Clic droit sur une cale pour reprendre son dessus.</small>
+          </div>
+          <div class="boutons">
+            <button type="button" id="boutonAppareiller" class="principal">Appareiller</button>
+            <button type="button" id="boutonToutVider" class="discret">débarquer tout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Traversée -->
+      <div class="phase" id="phaseTraversee" hidden>
+        <h2>Traversée<span class="kicker" id="sousTitreTraversee">La houle arrive de bâbord — chargez tribord</span></h2>
+        <div class="houle">
+          <div class="houle-jauge">
+            <i id="houleBarre"></i>
+            <span class="kicker">prochaine houle</span>
+          </div>
+          <div class="houle-sens">
+            <b id="houleFleche">◀</b>
+            <span id="houleNom">de bâbord</span>
+          </div>
+        </div>
+        <div class="avancee">
+          <i id="avanceeBarre"></i>
+          <span class="kicker" id="avanceeTexte">0 s / 60 s</span>
+        </div>
+        <p class="note" id="notePhase">Chargez du côté d'où vient la vague.</p>
+      </div>
+
+      <!-- Accostage -->
+      <div class="phase" id="phaseAccostage" hidden>
+        <h2>Accostage<span class="kicker">plus de houle — amenez la gîte sous 5°</span></h2>
+        <div class="accostage">
+          <b id="accostageChiffre">0,0°</b>
+          <div class="cible">
+            <i class="cible-zone" id="cibleZone"></i>
+            <i class="aiguille" id="aiguilleAccostage"></i>
+          </div>
+        </div>
+        <p class="note" id="noteAccostage">Rapprochez la gîte du zéro, puis amarez.</p>
+      </div>
+    </section>
+  </section>
+
+  <p class="journal" id="journal" role="status" aria-live="polite">Le cargo est à quai. On charge.</p>
+
+  <footer class="pied">
+    <p><b>Contre-balancer</b> : un colis à tribord fait gîter à tribord. Deux colis égaux de chaque côté ne font rien.</p>
+    <p><b>Le pont se paie</b> : plus la charge est haute, moins la coque est stable.</p>
+    <p><b>Les vifs mentent</b> : un liquide hors du fond ajoute un moment qu&rsquo;on n&rsquo;avait pas prévu.</p>
+    <p class="commandes"><b>Commandes</b> — cliquez un colis puis une cale · <kbd>1</kbd>…<kbd>6</kbd> choisir une cale · <kbd>E</kbd> prendre / poser · <kbd>Échap</kbd> reposer · <kbd>M</kbd> son</p>
+  </footer>
+</main>
+
+<!-- Accueil -->
+<section class="voile" id="voileAccueil">
+  <div class="carte">
+    <p class="kicker">cale sèche du chenal</p>
+    <h2>Gîte</h2>
+    <p class="accroche">Des caisses, six cales, et une houle qui tombe à heure fixe. Vous n&rsquo;avez aucun autre levier que <em>où</em> vous posez la masse.</p>
+    <div class="passages" id="passages"></div>
+    <div class="boutons">
+      <button type="button" class="principal" id="boutonCommencer">Appareiller</button>
+      <button type="button" class="discret" id="boutonAide">règles</button>
+      <button type="button" class="discret" id="boutonSuccesAccueil">carnet de bord</button>
+    </div>
+    <p class="signature" id="signatureAccueil"></p>
+  </div>
+</section>
+
+<!-- Rapport -->
+<section class="voile" id="voileRapport" hidden>
+  <div class="carte">
+    <p class="kicker" id="rapportKicker">accostage</p>
+    <h2 id="rapportTitre">La coque est droite</h2>
+    <div class="note-finale" id="rapportNote">PROPRE</div>
+    <p class="rapport-ligne" id="rapportLigne"></p>
+    <div class="boutons">
+      <button type="button" class="principal" id="boutonRejouer">Recharger la coque</button>
+      <button type="button" class="principal" id="boutonSuivant" hidden>Passage suivant</button>
+      <button type="button" class="discret" id="boutonRetour">les passages</button>
+    </div>
+    <p class="signature" id="signatureRapport"></p>
+  </div>
+</section>
+
+<!-- Registre -->
+<section class="voile" id="voileRegistre" hidden>
+  <div class="carte large">
+    <p class="kicker">registre de bord</p>
+    <h2 id="registreTitre">Les meilleures traversées</h2>
+    <div id="registreCorps"></div>
+    <div class="boutons">
+      <button type="button" class="principal" id="boutonFermerRegistre">Fermer</button>
+    </div>
+  </div>
+</section>
+
+<!-- Succès -->
+<section class="voile" id="voileSucces" hidden>
+  <div class="carte large">
+    <p class="kicker">carnet de bord</p>
+    <h2>Ce que le registre retient</h2>
+    <ul class="succes" id="listeSucces"></ul>
+    <div class="boutons">
+      <button type="button" class="principal" id="boutonFermerSucces">Fermer</button>
+    </div>
+  </div>
+</section>
+
+<!-- Aide -->
+<section class="voile" id="voileAide" hidden>
+  <div class="carte large">
+    <p class="kicker">mode d'emploi</p>
+    <h2>Trois choses, et le reste en découle</h2>
+    <div class="aide">
+      <p><b>Le moment.</b> Un colis à tribord fait gîter à tribord — proportionnellement à sa masse. Deux colis de même poids, un par côté, s'annulent exactement.</p>
+      <p><b>La fermeture.</b> La charge haute monte le centre de gravité : la coque perd sa résistance et tangue. Un pont chargé rend la traversée vivante, parfois trop.</p>
+      <p><b>Les vifs.</b> Un liquide mal arrimé (<code>vifs</code> hors du fond) agit comme une surface libre : il ajoute un moment qui n'était pas au manifeste.</p>
+      <p><b>Contre la houle.</b> Une vague venant de bâbord jette la coque à tribord. La parade est de la masse <em>à bâbord</em> : on charge du côté d'où vient la vague, avant qu'elle ne tombe.</p>
+      <p><b>Accoster.</b> La traversée se gagne ; l'accostage se mène. Dix secondes sans houle pour ramener la gîte sous 5°.</p>
+    </div>
+    <div class="boutons">
+      <button type="button" class="principal" id="boutonFermerAide">Fermer</button>
+    </div>
+  </div>
+</section>
+
+<div class="annonce" id="annonce" role="status" aria-live="polite" hidden></div>
+
+<script src="./app.js" defer></script>
+</body>
+</html>

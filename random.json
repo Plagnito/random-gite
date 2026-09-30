@@ -1,0 +1,26 @@
+{
+  "titre": "Gîte",
+  "description": "Chargement d'un petit cargo au crépuscule : contre-balancer chaque colis, anticiper la houle, accoster sans gîte.",
+  "emoji": "⚓",
+  "couleur": "#123a4a",
+  "tags": ["nautique", "équilibrage", "gestion"],
+  "capacites": {
+    "progression": true,
+    "identite": true,
+    "classement": { "sens": "desc", "unite": "points", "titre": "Registre de bord" },
+    "succes": [
+      { "id": "premier-depart", "titre": "Premier départ", "texte": "Terminer une traversée." },
+      { "id": "sans-retouche", "titre": "Sans retouche", "texte": "Traverser sans déplacer un seul colis après l'appareillage." },
+      { "id": "gite-nulle", "titre": "Gîte nulle", "texte": "Amarrer à moins d'un degré de gîte." },
+      { "id": "au-fil-de-l-eau", "titre": "Au fil de l'eau", "texte": "Tenir plus de dix secondes au-delà de 6° sans coucher." },
+      { "id": "vifs-assamines", "titre": "Vifs assainis", "texte": "Traverser avec tous les liquides au fond." },
+      { "id": "coque-basse", "titre": "Coque basse", "texte": "Traverser sans jamais rien poser au pont." },
+      { "id": "transbordement", "titre": "Transbordement", "texte": "Déplacer un colis après le départ de la première houle." },
+      { "id": "contre-la-houle", "titre": "Contre la houle", "texte": "Faire passer la gîte d'un côté à l'autre pendant la traversée." },
+      { "id": "chenal", "titre": "Le Chenal", "texte": "Terminer le premier passage." },
+      { "id": "passe-du-sud", "titre": "La Passe du Sud", "texte": "Terminer le deuxième passage." },
+      { "id": "le-raz", "titre": "Le Raz", "texte": "Terminer le passage du Raz." },
+      { "id": "rafale", "titre": "La Rafale", "texte": "Terminer les quatre passages." }
+    ]
+  }
+}

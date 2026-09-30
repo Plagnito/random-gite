@@ -1,0 +1,282 @@
+/* Gîte — direction artistique : crépuscule sur le chenal. Bleu profond, laiton, rouille.
+   Les mots portent l'information autant que les couleurs : la bande de gîte se lit
+   au chiffre ET à la teinte. */
+
+:root {
+  --nuit: #0b2530;
+  --mer: #123a4a;
+  --coque: #123a4a;
+  --panneau: #f3ece0;
+  --panneau-2: #e7dcc9;
+  --encre: #1c3038;
+  --muet: #6d8189;
+  --trait: #c3b6a0;
+  --laiton: #d9a53c;
+  --rouille: #b4553a;
+  --sable: #e6d7ba;
+  --ok: #4b8f7a;
+  --ciel: #1d4a5c;
+}
+
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0b2530 0%, #143f4f 55%, #1a5261 100%);
+  color: var(--sable);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------- ossature ---------- */
+
+.port { width: min(1240px, calc(100% - 36px)); margin: auto; padding: 26px 0 44px }
+
+.bandeau {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+  padding-bottom: 15px; border-bottom: 2px solid rgba(217, 165, 60, .34);
+}
+
+.kicker {
+  display: block; margin: 0; color: var(--laiton);
+  font: 800 10px/1.3 ui-sans-serif, sans-serif; letter-spacing: .15em; text-transform: uppercase;
+}
+
+h1 { margin: 9px 0 0; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: .86; letter-spacing: -.07em; font-weight: 400 }
+h1 i { display: block; font-size: clamp(.72rem, 1.5vw, .95rem); letter-spacing: .02em; font-style: normal; color: #a9c4c9; font-weight: 400; margin-top: 9px }
+
+.signatures { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+.pavillon { font: 700 11px ui-monospace, monospace; letter-spacing: .1em; color: var(--laiton); border: 1px solid rgba(217,165,60,.4); padding: 6px 9px; border-radius: 3px }
+
+button { font: inherit; cursor: pointer }
+button:focus-visible, .cale-cell:focus-visible { outline: 2px solid var(--laiton); outline-offset: 2px }
+
+.discret {
+  background: rgba(243, 236, 224, .05); color: #cfe0e0; border: 1px solid rgba(243,236,224,.22);
+  padding: 7px 11px; border-radius: 3px; font: 700 11px ui-sans-serif, sans-serif; letter-spacing: .04em;
+}
+.discret:hover { background: rgba(243, 236, 224, .12); color: #fff }
+.discret b { color: var(--laiton); font-weight: 700 }
+.discret[hidden] { display: none }
+/* Le panneau de droite et les cartes d'écran sont clairs : un bouton pensé pour
+   le fond sombre y devient illisible. Il faut un jeu de couleurs propre. */
+.tableau .discret, .carte .discret { background: transparent; color: #3d5760; border-color: var(--trait) }
+.tableau .discret:hover, .carte .discret:hover { background: var(--panneau-2); color: var(--encre); border-color: var(--encre) }
+.tableau .discret b, .carte .discret b { color: #8a6a1d }
+
+.principal {
+  background: var(--laiton); color: #24170a; border: 0; border-bottom: 3px solid #8e6a1d;
+  padding: 13px 22px; border-radius: 3px; font: 800 13px ui-sans-serif, sans-serif; letter-spacing: .06em;
+}
+.principal:hover { background: #e8b653 }
+.principal:disabled { background: #6d8189; border-bottom-color: #4c5c62; color: #cbd6d6; cursor: not-allowed }
+
+.plan-de-charge { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; padding: 20px 0 8px; align-items: start }
+
+/* ---------- la coque ---------- */
+
+.coque { margin: 0 }
+.coque svg { width: 100%; height: auto; display: block; background: linear-gradient(180deg, #14394a, #0d2a36); border: 1px solid rgba(217,165,60,.22) }
+.ciel { fill: #16404f }
+.horizon path { stroke: rgba(230, 215, 186, .22); stroke-width: 1; stroke-dasharray: 3 7 }
+.horizon text { fill: rgba(230,215,186,.42); font: 700 9px ui-monospace, monospace; letter-spacing: .12em }
+.bands text, .niveau text { pointer-events: none }
+
+.lame { fill: url(#mer) }
+.ecume { fill: none; stroke: rgba(230, 228, 214, .5); stroke-width: 2 }
+.bouees text { font: 700 15px ui-sans-serif, sans-serif; fill: rgba(217, 165, 60, .85) }
+.bands text { font: 800 8.5px ui-sans-serif, sans-serif; letter-spacing: .16em; fill: rgba(230,215,186,.42) }
+
+.mature path { stroke: var(--sable); stroke-width: 3; fill: none; stroke-linecap: round }
+.mature .plomb { stroke: rgba(230,215,186,.34); stroke-width: 1.5; stroke-dasharray: 4 6 }
+.mature .fanion { fill: var(--rouille); stroke: none }
+
+.coque-coque { fill: url(#flanc); stroke: #26170d; stroke-width: 2.5 }
+.quille { fill: #2c1a0f; stroke: #150c06; stroke-width: 1.5 }
+.structure .platelage { fill: #8a6039 }
+.structure .ceinture { fill: rgba(20, 12, 6, .34) }
+.structure .membrure { stroke: rgba(20, 12, 6, .3); stroke-width: 3; fill: none }
+.niveau path { stroke: rgba(230,215,186,.45); stroke-width: 1; stroke-dasharray: 2 5 }
+.niveau text { font: 800 8px ui-sans-serif, sans-serif; letter-spacing: .14em; fill: rgba(230,215,186,.45) }
+
+.cale-trace { fill: rgba(243,236,224,.07); stroke: rgba(243,236,224,.3); stroke-width: 1.4; stroke-dasharray: 5 5 }
+.cale-trace.possible { fill: rgba(217,165,60,.16); stroke: var(--laiton); stroke-dasharray: none }
+.cale-trace.refuse { stroke: var(--rouille); opacity: .5 }
+.cale-trace.selection { stroke: #fff; stroke-width: 2.4; stroke-dasharray: none }
+/* Les libellés ne mangent jamais le clic : une cale vide doit rester cliquable
+   sous son propre titre, sinon le joueur clique « FOND » et rien ne se passe. */
+.cale-etiquette, .colis-txt, .colis-poids, .horizon text, .niveau text { pointer-events: none }
+
+.cale-etiquette { fill: rgba(230,215,186,.55); font: 800 8.5px ui-sans-serif, sans-serif; letter-spacing: .12em; text-anchor: middle }
+.cale-etiquette.plein { fill: #d98b6a }
+
+.colis { stroke: #24160c; stroke-width: 1.6 }
+.colis.vrac { fill: #b98a4e }
+.colis.bas { fill: #8c7a86 }
+.colis.haut { fill: #c9b26a }
+.colis.vifs { fill: #4f95a6 }
+.colis-txt { font: 800 10px ui-monospace, monospace; text-anchor: middle; fill: #1d130a }
+.colis-poids { font: 700 8px ui-monospace, monospace; text-anchor: middle; fill: rgba(29,19,10,.72) }
+.colis.tenant { stroke: #fff; stroke-width: 2.6 }
+
+.liseuse { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 2px 0 }
+.gite { min-width: 0 }
+.gite b { display: block; font: 700 clamp(1.7rem, 3.4vw, 2.4rem) ui-monospace, monospace; color: var(--laiton); letter-spacing: -.03em; margin: 5px 0 8px }
+.gite small { color: #9db6ba; font: 700 10px ui-sans-serif, sans-serif; letter-spacing: .1em; text-transform: uppercase }
+.gite.alerte b { color: var(--laiton) }
+.gite.peril b { color: var(--rouille) }
+
+.bande { position: relative; height: 12px; border: 1px solid rgba(243,236,224,.3); border-radius: 2px; background: linear-gradient(90deg, rgba(180,85,58,.32) 0 33.3%, rgba(217,165,60,.22) 33.3% 66.6%, rgba(180,85,58,.32) 66.6% 100%); margin-bottom: 7px }
+.seuil { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(243,236,224,.45) }
+.aiguille { position: absolute; top: -4px; width: 3px; height: 20px; background: #fff; left: 50%; margin-left: -1.5px; transition: left .07s linear }
+.gite.peril .aiguille { background: var(--rouille) }
+
+.mesures { display: flex; gap: 16px; text-align: right }
+.mesures span { color: #9db6ba }
+.mesures b { display: block; margin-top: 5px; font: 700 15px ui-monospace, monospace; color: #e3dccb }
+/* Scopée sur son id, PAS sur un .vifs : les puces de type des caisses portent
+   aussi cette classe, et un `grid-column: 1 / -1` les étirait sur toute la ligne. */
+#vifsNote { grid-column: 1 / -1; margin: 4px 0 0; font: 700 11.5px/1.5 ui-sans-serif, sans-serif; color: #e0b556; letter-spacing: .02em }
+#vifsNote[hidden] { display: none }
+
+/* ---------- le tableau de droite ---------- */
+
+.tableau { background: var(--panneau); color: var(--encre); border-radius: 3px; padding: 20px; min-height: 430px; box-shadow: 0 22px 44px rgba(3, 16, 22, .34) }
+.phase[hidden] { display: none }
+.phase h2 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -.04em; font-weight: 500 }
+.phase .kicker { color: var(--muet); margin-top: 6px; letter-spacing: .11em }
+
+.cale { list-style: none; margin: 18px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto }
+/* Au-delà de neuf caisses, la liste se resserre : les quatorze du Raz doivent
+   tenir ensemble, sinon la dernière ligne est coupée en deux et semble cassée. */
+.cale.dense { gap: 3px }
+.cale.dense li { padding: 5px 9px; font-size: 12.5px; gap: 8px; grid-template-columns: 22px 1fr auto auto }
+.cale.dense .glyph { width: 22px; height: 17px; font-size: 10px }
+.cale li {
+  display: grid; grid-template-columns: 26px 1fr auto auto; align-items: center; gap: 10px;
+  padding: 8px 10px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px;
+  font-size: 13px;
+}
+.cale li.tenant { border-color: var(--encre); background: #fbf6ec }
+.cale li.charge { opacity: .42 }
+.cale li .glyph { width: 26px; height: 20px; border-radius: 2px; border: 1px solid #24160c; display: grid; place-items: center; font: 800 11px ui-monospace, monospace; color: #1d130a }
+.cale li .glyph.vrac { background: #b98a4e }
+.cale li .glyph.bas { background: #8c7a86 }
+.cale li .glyph.haut { background: #c9b26a }
+.cale li .glyph.vifs { background: #4f95a6 }
+.cale li .where { font: 800 10px ui-sans-serif, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muet) }
+.cale li .poids { font: 700 13px ui-monospace, monospace }
+.cale .vide { color: var(--muet); font-style: italic; background: none; border: 1px dashed var(--trait); justify-items: center; grid-template-columns: 1fr; text-align: center }
+
+.creneau { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--trait) }
+.cale-libre { background: #fbf6ec; border: 1px solid var(--trait); padding: 11px 12px; border-radius: 2px }
+.cale-libre b { display: block; margin: 5px 0 4px; font-size: 1.05rem; letter-spacing: -.02em }
+.cale-libre small { color: var(--muet); font-size: 12px; line-height: 1.5; display: block }
+.cale-libre.refus { border-color: var(--rouille); background: #fbeee8 }
+.cale-libre.refus small { color: var(--rouille) }
+.boutons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+
+.houle { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: stretch; margin: 20px 0 16px }
+.houle-jauge { position: relative; height: 44px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; overflow: hidden }
+.houle-jauge .kicker { position: absolute; left: 9px; top: 7px; color: var(--muet) }
+.houle-jauge i { position: absolute; left: 0; top: 24px; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(180,85,58,.28), rgba(180,85,58,.55)) }
+.houle-sens { display: grid; grid-template-columns: 28px 1fr; gap: 9px; align-items: center; border: 1px solid var(--trait); background: var(--panneau-2); padding: 9px 10px; border-radius: 2px }
+.houle-sens b { font-size: 1.35rem; line-height: 1; color: var(--rouille); text-align: center }
+.houle-sens span { font: 800 10.5px/1.3 ui-sans-serif, sans-serif; letter-spacing: .05em; text-transform: uppercase }
+.houle.imminent .houle-jauge { border-color: var(--rouille); background: #fbeee8 }
+
+.avancee { position: relative; height: 26px; border: 1px solid var(--trait); background: var(--panneau-2); border-radius: 2px; overflow: hidden }
+.avancee i { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(75,143,122,.28) }
+.avancee .kicker { position: absolute; left: 9px; top: 7px; color: var(--encre) }
+
+.note { margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: var(--muet); border-left: 2px solid var(--laiton); padding-left: 11px }
+.note.alerte { border-left-color: var(--rouille); color: var(--rouille) }
+
+.accostage { display: grid; gap: 14px; margin: 26px 0 6px }
+.accostage b { font: 700 3rem ui-monospace, monospace; color: var(--laiton); letter-spacing: -.04em }
+.cible { position: relative; height: 26px; border: 1px solid var(--trait); background: var(--panneau-2); border-radius: 2px }
+.cible-zone { position: absolute; top: 0; bottom: 0; left: 41.6%; width: 16.8%; background: rgba(75,143,122,.3); border-left: 1px solid var(--ok); border-right: 1px solid var(--ok) }
+.cible .aiguille { top: -5px; height: 36px }
+
+.journal { margin: 6px 0 0; padding: 12px 15px; background: rgba(4, 20, 27, .5); border-left: 3px solid var(--laiton); font: 500 13px/1.5 ui-monospace, monospace; color: #cfe0e0; min-height: 44px }
+.journal.alerte { border-left-color: var(--rouille); color: #f0c3b4 }
+
+.pied { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(243,236,224,.14) }
+.pied p { margin: 0; font-size: 12px; line-height: 1.6; color: #a3bcc0 }
+.pied b { color: var(--laiton) }
+.commandes { grid-column: 1 / -1; color: #8fa9ad !important }
+kbd { background: rgba(243,236,224,.1); border: 1px solid rgba(243,236,224,.24); border-radius: 2px; padding: 1px 5px; font: 700 10px ui-monospace, monospace }
+
+/* ---------- les voiles ---------- */
+
+.voile { position: fixed; inset: 0; background: rgba(6, 22, 29, .88); display: grid; place-items: center; padding: 22px; z-index: 20; overflow: auto }
+.voile[hidden] { display: none }
+.carte { background: var(--panneau); color: var(--encre); width: min(520px, 100%); padding: 30px; border-radius: 4px; box-shadow: 0 30px 70px rgba(0,0,0,.5) }
+.carte.large { width: min(680px, 100%) }
+.carte h2 { margin: 8px 0 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.05em; font-weight: 500; line-height: 1 }
+.accroche { font-size: 15px; line-height: 1.65; color: #3d5760; margin: 0 0 20px }
+.accroche em { font-style: normal; border-bottom: 2px solid var(--laiton) }
+.signature { margin: 18px 0 0; font: 700 10px ui-monospace, monospace; letter-spacing: .1em; color: var(--muet); text-transform: uppercase }
+
+.passages { display: grid; gap: 7px; margin-bottom: 20px }
+.passage { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; text-align: left; padding: 11px 13px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; color: var(--encre) }
+.passage > b { min-width: 0 }
+.passage:hover:not(:disabled) { border-color: var(--encre); background: #fbf6ec }
+.passage:disabled { opacity: .5; cursor: not-allowed }
+.passage b { display: block; font-size: 14px; letter-spacing: -.01em }
+.passage small { color: var(--muet); font: 500 11px/1.45 ui-sans-serif, sans-serif }
+.passage .etat { font: 800 10px ui-sans-serif, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ok); white-space: nowrap }
+.passage .etat.ferme { color: var(--muet) }
+
+.note-finale { font: 800 clamp(1.6rem, 4vw, 2.3rem) ui-sans-serif, sans-serif; letter-spacing: -.03em; color: var(--encre); margin: 6px 0 10px }
+.note-finale.ok { color: var(--ok) }
+.note-finale.alerte { color: #9a6c14 }
+.note-finale.mal { color: var(--rouille) }
+.rapport-ligne { font: 500 13px/1.7 ui-monospace, monospace; color: #3d5760; margin: 0 0 20px; white-space: pre-line }
+
+.succes { list-style: none; margin: 18px 0 20px; padding: 0; display: grid; gap: 6px }
+.succes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 11px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; font-size: 13px }
+.succes li .etat { font: 800 12px ui-monospace, monospace; color: var(--muet) }
+.succes li.obtenu { border-color: var(--ok); background: #eef6f1 }
+.succes li.obtenu .etat { color: var(--ok) }
+.succes li small { display: block; color: var(--muet); font-size: 11.5px; line-height: 1.5; margin-top: 3px }
+
+.classement-liste { display: grid; gap: 4px; margin: 18px 0 20px }
+.classement-ligne { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 11px; background: var(--panneau-2); border: 1px solid var(--trait); border-radius: 2px; font: 700 13px ui-monospace, monospace }
+.classement-ligne.moi { border-color: var(--laiton); background: #fbf6ec }
+.classement-ligne span:first-child { color: var(--muet) }
+
+.aide { display: grid; gap: 12px; margin: 18px 0 22px }
+.aide p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #3d5760 }
+.aide code { background: var(--panneau-2); padding: 1px 5px; border-radius: 2px; font: 700 12px ui-monospace, monospace }
+
+.annonce { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--laiton); color: #24170a; padding: 11px 18px; border-radius: 3px; font: 800 12px ui-sans-serif, sans-serif; letter-spacing: .04em; box-shadow: 0 12px 30px rgba(0,0,0,.4); z-index: 30 }
+.annonce[hidden] { display: none }
+
+/* ---------- adaptations ---------- */
+
+@media (max-width: 960px) {
+  .plan-de-charge { grid-template-columns: 1fr }
+  .tableau { min-height: 0 }
+}
+
+@media (max-width: 640px) {
+  .port { width: calc(100% - 22px); padding-top: 16px }
+  .bandeau { flex-direction: column; align-items: flex-start; gap: 13px }
+  .signatures { justify-content: flex-start }
+  .liseuse { grid-template-columns: 1fr }
+  .mesures { text-align: left; justify-content: space-between }
+  .houle { grid-template-columns: 1fr }
+  .carte { padding: 22px }
+  .pied { grid-template-columns: 1fr }
+  /* Sinon « La Passe du Sud » se casse en trois lignes dans une colonne de 40 px. */
+  .passage { grid-template-columns: 1fr; gap: 5px }
+  .passage .etat { justify-self: start }
+  .cale.dense li { grid-template-columns: 20px 1fr auto }
+  .cale.dense .where { display: none }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiguille { transition: none }
+  .cale li { transition: none }
+}
